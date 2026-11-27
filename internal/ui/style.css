@@ -1,0 +1,460 @@
+/* SPDX-License-Identifier: GPL-3.0-or-later
+ * Copyright (C) 2026 Giuseppe Solla
+ *
+ * Stile di MonoNetScan, lo stesso di MonoISO. Usa solo colori con nome:
+ * theme.go li definisce con @define-color dal tema Omarchy attivo e
+ * antepone questo file. Per il testo si usano dim, text_warn, text_error,
+ * text_ok, text_cyan, text_magenta e text_accent (muted, yellow, red, green,
+ * cyan, magenta e accent resi leggibili sullo sfondo, anche nei temi
+ * chiari): mai @muted, @yellow, @red… direttamente per il testo. */
+
+* {
+	font-family: "JetBrains Mono", "JetBrainsMono Nerd Font", monospace;
+}
+window {
+	background: @dark_background;
+	color: @foreground;
+}
+
+/* ---------- Barra del titolo (misure di Strata, come MonoISO) ---------- */
+headerbar {
+	background: @dark_background;
+	color: @foreground;
+	box-shadow: none;
+	border-bottom: 1px solid alpha(@lighter_background, 0.6);
+	min-height: 35px;
+	padding: 0;
+}
+headerbar > windowhandle > box {
+	min-height: 35px;
+	padding: 0 6px;
+}
+button.azione {
+	background: none;
+	border: none;
+	box-shadow: none;
+	border-radius: 5px;
+	min-height: 24px;
+	min-width: 24px;
+	padding: 4px;
+	margin: 0;
+	color: @accent;
+	transition: transform 160ms ease-out, background 160ms ease-out;
+}
+button.azione:hover {
+	background: alpha(@accent, 0.15);
+}
+button.azione:active {
+	background: alpha(@accent, 0.22);
+	transform: scale(0.97);
+}
+button.azione:disabled {
+	opacity: 0.4;
+}
+button.azione.danger:hover {
+	background: alpha(@red, 0.15);
+}
+headerbar image,
+button.azione image {
+	-gtk-icon-size: 18px;
+}
+headerbar image.app-logo {
+	-gtk-icon-size: 24px;
+	margin: 0 4px;
+}
+.app-title {
+	font-weight: 700;
+	color: @accent;
+}
+.crumbs {
+	color: @dim;
+	font-size: 0.9em;
+	margin-left: 6px;
+}
+
+/* ---------- Pannello laterale ---------- */
+.sidebar {
+	background: @dark_background;
+	border-right: 1px solid alpha(@lighter_background, 0.6);
+	padding: 4px 0 8px 0;
+}
+.section-title {
+	color: @dim;
+	font-size: 0.75em;
+	font-weight: 700;
+	letter-spacing: 1px;
+	margin: 14px 18px 4px;
+}
+list,
+list > row {
+	background: none;
+	color: @foreground; /* il tema GTK di base può dare ai testi delle righe un colore suo */
+}
+.sidebar list > row {
+	border-radius: 8px;
+	margin: 2px 8px;
+	padding: 8px 10px;
+}
+.sidebar list > row:hover {
+	background: @lighter_background;
+}
+.sidebar list > row:selected {
+	background: @selection;
+}
+.sidebar list > row:selected .item-title {
+	color: @accent;
+}
+.item-title {
+	font-weight: 700;
+}
+.sidebar image {
+	-gtk-icon-size: 20px;
+}
+.count {
+	color: @dim;
+	font-size: 0.85em;
+}
+.info-row {
+	padding: 4px 18px;
+}
+.info-row image {
+	-gtk-icon-size: 16px;
+}
+.info-row .value {
+	color: @foreground;
+	font-size: 0.92em;
+}
+
+/* ---------- Colonna dei dispositivi (riquadro come in MonoISO) ---------- */
+.column {
+	margin: 12px 0 12px 12px;
+	background: @background;
+	border: 1px solid @lighter_background;
+	border-radius: 10px;
+}
+/* Le intestazioni dei due riquadri (Dispositivi e dettagli) hanno la
+   stessa altezza: quella dei pulsanti d'azione che può contenere il
+   dettaglio (24px + 2 × 4px di padding). */
+.column-header,
+.preview-header {
+	padding: 4px 10px;
+	min-height: 32px;
+	border-bottom: 1px solid @lighter_background;
+}
+.column-header .title {
+	color: @accent;
+	font-weight: 700;
+}
+.column list > row {
+	margin: 1px 4px;
+	padding: 5px 8px;
+	border-radius: 8px;
+}
+.column list > row:hover {
+	background: @lighter_background;
+}
+.column list > row:selected {
+	background: @selection;
+}
+.column list > row:selected .host-ip {
+	color: @accent;
+}
+.host-ip {
+	font-weight: 700;
+}
+.host-name {
+	color: @dim;
+	font-size: 0.85em;
+}
+.column image.dev-icon {
+	-gtk-icon-size: 20px;
+}
+.column image.chevron {
+	-gtk-icon-size: 14px;
+}
+.badge {
+	background: @lighter_background;
+	color: @dim;
+	border-radius: 6px;
+	padding: 1px 7px;
+	font-size: 0.8em;
+}
+.badge.has-ports {
+	color: @text_ok;
+}
+.badge.error {
+	color: @text_error;
+}
+/* Storico: «nuovo», «cambiato» e le porte nuove nel colore d'accento;
+   i dispositivi assenti attenuati. */
+.badge.flag {
+	background: alpha(@accent, 0.15);
+	color: @text_accent;
+	font-weight: 700;
+}
+.column list > row.absent .host-ip,
+.column list > row.absent .host-name,
+.column list > row.absent image {
+	opacity: 0.55;
+}
+.history-note {
+	color: @text_accent;
+	font-size: 0.9em;
+	padding: 8px 16px 0 16px;
+}
+.history-note.absent {
+	color: @dim;
+}
+
+entry,
+searchentry,
+spinbutton {
+	background: @background;
+	color: @foreground;
+	border: 1px solid @lighter_background;
+	border-radius: 8px;
+	box-shadow: none;
+	min-height: 30px;
+	outline: none;
+}
+entry {
+	padding: 0 8px;
+}
+entry:focus-within,
+searchentry:focus-within,
+spinbutton:focus-within {
+	border-color: @accent;
+}
+entry text placeholder,
+searchentry text placeholder {
+	color: @dim;
+	opacity: 1; /* GTK lo attenua di suo */
+}
+spinbutton > button {
+	background: none;
+	border: none;
+	box-shadow: none;
+	color: @accent;
+}
+spinbutton > button:hover {
+	background: alpha(@accent, 0.15);
+}
+.filter-bar {
+	padding: 6px;
+	border-bottom: 1px solid @lighter_background;
+}
+
+/* ---------- Dettagli del dispositivo ---------- */
+.preview {
+	margin: 12px;
+	background: @background;
+	border: 1px solid @lighter_background;
+	border-radius: 10px;
+}
+.preview-header .title {
+	color: @accent;
+	font-weight: 700;
+}
+.preview-header image.dev-icon {
+	-gtk-icon-size: 22px;
+}
+.meta {
+	padding: 12px 16px;
+	border-bottom: 1px solid @lighter_background;
+}
+.meta-key {
+	color: @dim;
+	font-size: 0.75em;
+	font-weight: 700;
+	letter-spacing: 1px;
+}
+.meta-value {
+	font-size: 0.95em;
+}
+.ports-table {
+	padding: 12px 16px;
+}
+.ports-head {
+	color: @dim;
+	font-size: 0.75em;
+	font-weight: 700;
+	letter-spacing: 1px;
+}
+.lineno {
+	color: @dim;
+}
+.port {
+	color: @text_accent;
+	font-weight: 700;
+}
+.proto {
+	color: @text_cyan;
+}
+.service {
+	color: @text_magenta;
+}
+.version {
+	color: @text_ok;
+}
+.empty {
+	color: @dim;
+	font-style: italic;
+}
+.empty-big {
+	color: @accent;
+	font-size: 2em;
+	font-weight: 700;
+	opacity: 0.5;
+}
+image.empty-logo {
+	-gtk-icon-size: 64px;
+	opacity: 0.5;
+}
+
+/* Pulsante con testo (Apri nel browser) */
+button.flat {
+	background: none;
+	border: 1px solid @lighter_background;
+	box-shadow: none;
+	border-radius: 8px;
+	color: @foreground;
+	padding: 2px 12px;
+	min-height: 24px;
+}
+button.flat:hover {
+	background: @lighter_background;
+}
+
+/* ---------- Barra di stato ---------- */
+.footer {
+	background: @background;
+	border-top: 1px solid alpha(@lighter_background, 0.6);
+	padding: 3px 12px;
+	min-height: 18px;
+	font-size: 0.76em;
+}
+.footer .key {
+	color: @accent;
+	font-weight: 700;
+}
+.footer .hint {
+	color: @dim;
+	margin-right: 14px;
+}
+.footer .status {
+	color: @dim;
+}
+.footer .status.warn {
+	color: @text_warn;
+}
+
+progressbar trough {
+	background: @lighter_background;
+	border-radius: 6px;
+	min-height: 6px;
+	border: none;
+}
+progressbar progress {
+	background: @accent;
+	border-radius: 6px;
+	min-height: 6px;
+	border: none;
+	/* Il tema GTK di base dà margini negativi alla barra piena: GTK ne
+	   ricava una larghezza minima di -2px e lo segnala sul terminale. */
+	margin: 0;
+	min-width: 0;
+	box-shadow: 0 0 8px alpha(@accent, 0.5);
+}
+
+/* ---------- Finestra delle opzioni (come i dialoghi di MonoISO) ---------- */
+.dialog {
+	background: @background;
+	border: 1px solid @lighter_background;
+	border-radius: 12px;
+	padding: 20px;
+}
+.dialog-title {
+	font-weight: 700;
+	font-size: 1.1em;
+	color: @accent;
+}
+button.primary {
+	background: @accent;
+	color: @dark_background;
+	border: none;
+	border-radius: 8px;
+	box-shadow: none;
+	font-weight: 700;
+	padding: 6px 20px;
+	transition: box-shadow 160ms ease-out;
+}
+button.primary:hover {
+	box-shadow: 0 0 12px alpha(@accent, 0.45);
+}
+.settings .meta-key {
+	margin-top: 6px;
+}
+checkbutton check {
+	background: @dark_background;
+	border: 1px solid @muted;
+	border-radius: 4px;
+	box-shadow: none;
+	color: @dark_background;
+}
+checkbutton check:checked {
+	background: @accent;
+	border-color: @accent;
+}
+
+tooltip {
+	background: @background;
+	color: @foreground;
+	border: 1px solid @lighter_background;
+	border-radius: 6px;
+}
+
+scrollbar {
+	background: none;
+}
+scrollbar slider {
+	background: @lighter_background;
+	min-width: 4px;
+	border-radius: 4px;
+}
+spinner {
+	color: @accent;
+}
+
+/* ---------- Menu a tendina (ordinamento), come in MonoISO ---------- */
+dropdown > button {
+	background: none;
+	border: 1px solid @lighter_background;
+	border-radius: 8px;
+	box-shadow: none;
+	color: @foreground;
+	padding: 0 8px;
+	min-height: 24px;
+	font-size: 0.85em;
+}
+dropdown > button:hover {
+	background: @lighter_background;
+}
+popover > contents {
+	background: @background;
+	color: @foreground;
+	border: 1px solid @lighter_background;
+	border-radius: 8px;
+	box-shadow: none;
+}
+popover listview {
+	background: none;
+	color: @foreground;
+}
+popover listview row {
+	border-radius: 6px;
+	padding: 4px 10px;
+}
+popover listview row:selected,
+popover listview row:hover {
+	background: @selection;
+}

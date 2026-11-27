@@ -1,0 +1,276 @@
+/* Stile di stampa del manuale di MonoNetScan (A4), lo stesso di MonoISO.
+   Colori: l'arancione del logo, più scuro dove serve leggere su bianco, e
+   il verde scuro del tema predefinito di Omarchy per i blocchi di codice.
+   La copertina è chiara; i grigi del testo hanno almeno contrasto 4.5:1. */
+
+:root {
+	--accento: #ff9e64;        /* il logo */
+	--accento-testo: #b85a1c;  /* arancione leggibile su bianco */
+	--testo: #1f2328;
+	--tenue: #4f5660;
+	--linea: #e4e0d9;
+	--fondo-tenue: #f7f4ef;
+	--scuro: #0f1e19;
+	--scuro-testo: #dfede5;
+	--rosso: #c0444b;
+	--mono: "JetBrains Mono", "JetBrainsMono Nerd Font", monospace;
+	--sans: "Noto Sans", "Liberation Sans", sans-serif;
+}
+
+@page {
+	size: A4;
+	/* 4 mm in più a sinistra per la rilegatura, 4 in meno a destra */
+	margin: 22mm 16mm 22mm 24mm;
+	@top-left {
+		/* il testo lo aggiunge modello.html, col sottotitolo */
+		font: 8pt var(--mono);
+		color: #5f6670;
+		vertical-align: bottom;
+		padding-bottom: 4mm;
+	}
+	@bottom-right {
+		content: "Pagina " counter(page) " di " counter(pages);
+		font: 9pt var(--sans);
+		color: #5f6670;
+		text-align: right;
+		vertical-align: top;
+		padding-top: 4mm;
+	}
+}
+
+/* La copertina occupa una pagina intera, senza margini né intestazioni. */
+@page copertina {
+	margin: 0;
+	@top-left { content: none; }
+	@bottom-right { content: none; }
+}
+
+* { box-sizing: border-box; }
+html { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+
+body {
+	margin: 0;
+	font: 10.3pt/1.55 var(--sans);
+	color: var(--testo);
+	hyphens: auto;
+}
+
+/* Copertina ---------------------------------------------------------- */
+
+.copertina {
+	page: copertina;
+	height: 297mm;
+	background: #faf8f4;
+	color: var(--testo);
+	border-top: 6mm solid var(--accento);
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+	justify-content: center;
+	text-align: center;
+	position: relative;
+	break-after: page;
+}
+.copertina .logo svg { width: 70mm; height: 70mm; display: block; }
+/* Su fondo chiaro il logo usa l'arancione scuro, come il titolo. */
+.copertina .logo svg g { stroke: var(--accento-testo); }
+.copertina .titolo {
+	font: 700 40pt var(--mono);
+	color: var(--accento-testo);
+	margin: 10mm 0 2mm;
+	letter-spacing: 0.02em;
+}
+.copertina .sottotitolo {
+	font: 500 17pt var(--mono);
+	margin: 0 0 9mm;
+}
+.copertina .descrizione {
+	font: 11pt/1.6 var(--sans);
+	color: var(--tenue);
+	margin: 0;
+}
+.copertina .piede {
+	position: absolute;
+	bottom: 22mm;
+	left: 0;
+	right: 0;
+	font: 9pt var(--mono);
+	color: var(--tenue);
+	border-top: 1px solid var(--linea);
+	margin: 0 30mm;
+	padding-top: 5mm;
+}
+.copertina .piede p { margin: 1.5mm 0; }
+
+/* Indice ------------------------------------------------------------- */
+
+.indice { break-after: page; }
+.intro {
+	font-size: 10.8pt;
+	line-height: 1.6;
+	margin: 0 0 9mm;
+	padding: 5mm 6mm;
+	background: var(--fondo-tenue);
+	border-radius: 3mm;
+}
+.intro p:last-child { margin-bottom: 0; }
+.titolo-indice {
+	font: 700 20pt var(--mono);
+	margin: 0 0 8mm;
+	padding-bottom: 3mm;
+	border-bottom: 2px solid var(--accento);
+}
+.indice ol { list-style: none; margin: 0; padding: 0; }
+.indice a { color: inherit; text-decoration: none; }
+.capitoli > li {
+	margin: 0 0 3.2mm;
+	font: 600 11.5pt var(--mono);
+}
+.capitoli .numero {
+	display: inline-block;
+	width: 9mm;
+	color: var(--accento-testo);
+}
+.paragrafi {
+	margin: 1.5mm 0 0 9mm !important;
+	columns: 2;
+	column-gap: 8mm;
+}
+.paragrafi li {
+	font: 9.3pt/1.5 var(--sans);
+	color: var(--tenue);
+	break-inside: avoid;
+}
+
+/* Titoli: ogni capitolo comincia su una pagina nuova, numerato. ------ */
+
+main { counter-reset: capitolo; }
+
+h2 {
+	break-before: page;
+	counter-increment: capitolo;
+	font: 700 19pt/1.25 var(--mono);
+	margin: 0 0 6mm;
+	padding-bottom: 3mm;
+	border-bottom: 2px solid var(--accento);
+}
+h2::before {
+	content: counter(capitolo) ".";
+	color: var(--accento-testo);
+	margin-right: 3mm;
+}
+h3 {
+	font: 700 12.5pt/1.3 var(--mono);
+	margin: 7mm 0 2.5mm;
+	break-after: avoid;
+}
+h3 + p, h2 + p { break-before: avoid; }
+/* La frase che introduce un blocco resta sulla stessa pagina del blocco. */
+p:has(+ table, + pre, + ul, + ol, + blockquote, + figure) { break-after: avoid; }
+
+p, li { orphans: 3; widows: 3; }
+p { margin: 0 0 3mm; }
+ul, ol { margin: 0 0 3.5mm; padding-left: 6mm; }
+li { margin-bottom: 1.2mm; }
+li > p { margin: 0; }
+
+a { color: var(--accento-testo); text-decoration: none; }
+strong { font-weight: 700; }
+
+/* Figure ------------------------------------------------------------- */
+
+figure {
+	margin: 5mm 0 6mm;
+	break-inside: avoid;
+	text-align: center;
+}
+/* Le immagini hanno la loro dimensione naturale, ma non più della pagina:
+   le finestre di dialogo, piccole, non vengono ingrandite e sgranate. */
+figure img {
+	max-width: 100%;
+	margin: 0 auto;
+	display: block;
+	border-radius: 3mm;
+	box-shadow: 0 1mm 4mm rgba(0, 0, 0, 0.22);
+}
+figcaption {
+	font: italic 8.8pt/1.4 var(--sans);
+	color: var(--tenue);
+	margin-top: 3mm;
+}
+
+/* Tabelle ------------------------------------------------------------ */
+
+table {
+	width: 100%;
+	border-collapse: collapse;
+	margin: 3mm 0 5mm;
+	font-size: 9.3pt;
+	break-inside: avoid;
+}
+th {
+	text-align: left;
+	font: 700 8.8pt var(--mono);
+	background: var(--fondo-tenue);
+	border-bottom: 2px solid var(--accento);
+	padding: 2mm 2.5mm;
+}
+td {
+	padding: 1.8mm 2.5mm;
+	border-bottom: 1px solid var(--linea);
+	vertical-align: top;
+}
+tr { break-inside: avoid; }
+
+/* Codice e tasti ----------------------------------------------------- */
+
+code {
+	font: 8.8pt var(--mono);
+	background: var(--fondo-tenue);
+	border-radius: 1mm;
+	padding: 0.2mm 1mm;
+}
+pre {
+	background: var(--scuro);
+	color: var(--scuro-testo);
+	border-radius: 2.5mm;
+	padding: 3.5mm 4.5mm;
+	margin: 3mm 0 5mm;
+	font: 8.6pt/1.55 var(--mono);
+	white-space: pre-wrap;
+	break-inside: avoid;
+}
+pre code { background: none; padding: 0; font: inherit; color: inherit; }
+
+kbd {
+	font: 8.3pt var(--mono);
+	border: 1px solid #c8c2b8;
+	border-bottom-width: 2px;
+	border-radius: 1mm;
+	padding: 0 1.3mm;
+	background: #fdfcfa;
+	white-space: nowrap;
+}
+
+/* Riquadri di avviso ------------------------------------------------- */
+
+blockquote {
+	margin: 4mm 0 5mm;
+	padding: 3mm 4mm;
+	background: #fff4ea;
+	border-left: 1.2mm solid var(--accento);
+	border-radius: 0 2.5mm 2.5mm 0;
+	break-inside: avoid;
+}
+blockquote.attenzione {
+	background: #fcecec;
+	border-left-color: var(--rosso);
+}
+blockquote p { margin: 0; }
+
+hr {
+	border: none;
+	border-top: 1px solid var(--linea);
+	margin: 10mm 0 4mm;
+}
+hr + p { font-size: 8.5pt; color: var(--tenue); text-align: center; }

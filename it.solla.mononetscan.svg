@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="128" height="128" viewBox="0 0 128 128">
+  <!-- Icona di MonoNetScan: come quelle di MonoISO e Monomark (una M e
+       un'altra lettera in un rettangolo arrotondato, senza fondo,
+       nell'arancione di Tokyo Night e con il tratto delle icone Lucide),
+       qui con una N. Le due lettere sono inclinate in direzioni opposte,
+       con lo stesso spazio fra loro di MonoISO e la coppia al centro della
+       cornice. -->
+  <g fill="none" stroke="#ff9e64" stroke-width="5" stroke-linecap="round" stroke-linejoin="round">
+    <rect x="5" y="14" width="118" height="100" rx="18"/>
+    <path d="M30 82V46L44 64L58 46V82" transform="rotate(-10 44 64)"/>
+    <path d="M74 82V46L98 82V46" transform="rotate(10 86 64)"/>
+  </g>
+</svg>

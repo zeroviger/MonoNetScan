@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<base href="{{BASE}}">
+<title>MonoNetScan — {{SOTTOTITOLO}}</title>
+<style>
+{{STILE}}
+@page { @top-left { content: "MonoNetScan · {{SOTTOTITOLO}}"; } }
+</style>
+</head>
+<body>
+
+<section class="copertina">
+  <div class="logo">{{LOGO}}</div>
+  <h1 class="titolo">MonoNetScan</h1>
+  <p class="sottotitolo">{{SOTTOTITOLO}}</p>
+  <p class="descrizione">{{DESCRIZIONE}}</p>
+  <div class="piede">
+    <p>{{EDIZIONE}}</p>
+    <p>Giuseppe Solla (zeroviger) · GNU GPL v3 o successiva</p>
+  </div>
+</section>
+
+<nav class="indice">
+{{INTRO}}
+  <p class="titolo-indice">Indice</p>
+{{INDICE}}
+</nav>
+
+<main>
+{{CORPO}}
+</main>
+
+</body>
+</html>

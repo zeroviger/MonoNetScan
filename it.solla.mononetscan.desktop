@@ -1,0 +1,14 @@
+[Desktop Entry]
+Type=Application
+Name=MonoNetScan
+GenericName=Network scanner
+GenericName[it]=Scansione della rete
+Comment=List the devices on the local network with their open ports and services
+Comment[it]=Elenca i dispositivi della rete locale con porte aperte e servizi
+Exec=mononetscan
+Icon=it.solla.mononetscan
+Terminal=false
+Categories=Network;Utility;
+Keywords=network;scan;nmap;ports;lan;devices;
+Keywords[it]=rete;scansione;nmap;porte;lan;dispositivi;
+StartupWMClass=it.solla.mononetscan

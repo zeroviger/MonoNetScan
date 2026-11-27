@@ -1,0 +1,54 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="470" viewBox="0 0 800 470" font-family="JetBrains Mono, JetBrainsMono Nerd Font, monospace">
+  <!-- Le fasi di scanner.Run: scoperta, MAC, poi per ogni host in parallelo nome e porte, con la ricerca UPnP in parallelo a tutto; ogni risultato torna alla finestra con glib.IdleAdd. -->
+  <rect width="800" height="470" fill="#ffffff"/>
+  <defs>
+    <marker id="freccia" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0 0L10 5L0 10z" fill="#b85a1c"/>
+    </marker>
+  </defs>
+  <g font-size="13">
+    <!-- 1. scoperta -->
+    <rect x="40" y="20" width="440" height="56" rx="10" fill="#0f1e19"/>
+    <text x="260" y="43" text-anchor="middle" fill="#ff9e64" font-weight="700">Discover · nmap -sn subnet</text>
+    <text x="260" y="62" text-anchor="middle" fill="#91ad9f" font-size="11">gli host accesi, ordinati per IP</text>
+    <!-- 2. MAC -->
+    <rect x="40" y="100" width="440" height="56" rx="10" fill="#fff4ea" stroke="#ff9e64" stroke-width="1.5"/>
+    <text x="260" y="123" text-anchor="middle" fill="#1f2328" font-weight="700">FillMACs</text>
+    <text x="260" y="142" text-anchor="middle" fill="#5f6670" font-size="11">/proc/net/arp + schede del computer → produttore</text>
+    <!-- 3. elenco -->
+    <rect x="40" y="180" width="440" height="40" rx="10" fill="#f7f4ef" stroke="#c9c3b8" stroke-width="1.5"/>
+    <text x="260" y="205" text-anchor="middle" fill="#1f2328">OnDiscovered → l'elenco compare</text>
+    <!-- 4. per host -->
+    <rect x="40" y="244" width="440" height="150" rx="10" fill="#fff4ea" stroke="#ff9e64" stroke-width="1.5" stroke-dasharray="6 4"/>
+    <text x="260" y="266" text-anchor="middle" fill="#b85a1c" font-weight="700">per ogni host · Parallel alla volta</text>
+    <rect x="60" y="280" width="190" height="64" rx="8" fill="#ffffff" stroke="#c9c3b8"/>
+    <text x="155" y="302" text-anchor="middle" fill="#1f2328" font-weight="700">ResolveName</text>
+    <text x="155" y="320" text-anchor="middle" fill="#5f6670" font-size="11">mDNS → DNS inverso</text>
+    <text x="155" y="335" text-anchor="middle" fill="#5f6670" font-size="11">→ NetBIOS</text>
+    <rect x="270" y="280" width="190" height="64" rx="8" fill="#ffffff" stroke="#c9c3b8"/>
+    <text x="365" y="302" text-anchor="middle" fill="#1f2328" font-weight="700">ScanPorts</text>
+    <text x="365" y="320" text-anchor="middle" fill="#5f6670" font-size="11">nmap -Pn --open</text>
+    <text x="365" y="335" text-anchor="middle" fill="#5f6670" font-size="11">[-sV] un host</text>
+    <text x="260" y="374" text-anchor="middle" fill="#5f6670" font-size="11">poi applyUPnP: modello, tipo, nome se manca</text>
+    <!-- 5. risultato -->
+    <rect x="40" y="414" width="440" height="40" rx="10" fill="#f7f4ef" stroke="#c9c3b8" stroke-width="1.5"/>
+    <text x="260" y="439" text-anchor="middle" fill="#1f2328">OnHost → glib.IdleAdd → la riga si aggiorna</text>
+    <!-- UPnP in parallelo -->
+    <rect x="540" y="180" width="230" height="110" rx="10" fill="#0f1e19"/>
+    <text x="655" y="205" text-anchor="middle" fill="#ff9e64" font-weight="700">DiscoverUPnP</text>
+    <text x="655" y="226" text-anchor="middle" fill="#91ad9f" font-size="11">M-SEARCH multicast</text>
+    <text x="655" y="243" text-anchor="middle" fill="#91ad9f" font-size="11">+ a ogni IP trovato</text>
+    <text x="655" y="260" text-anchor="middle" fill="#91ad9f" font-size="11">→ descrizione XML</text>
+    <text x="655" y="277" text-anchor="middle" fill="#91ad9f" font-size="11">in parallelo, 3 s</text>
+  </g>
+  <g stroke="#b85a1c" stroke-width="1.6" fill="none" marker-end="url(#freccia)">
+    <path d="M260 76V96"/>
+    <path d="M260 156V176"/>
+    <path d="M260 220V240"/>
+    <path d="M260 394V410"/>
+    <path d="M480 128H655V176"/>
+    <path d="M655 290V360H486" stroke-dasharray="5 4"/>
+  </g>
+  <text x="664" y="322" fill="#5f6670" font-size="11">aspettata</text>
+  <text x="664" y="337" fill="#5f6670" font-size="11">solo qui</text>
+</svg>
