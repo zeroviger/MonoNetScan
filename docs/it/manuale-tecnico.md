@@ -7,7 +7,8 @@ per l'uso vedi il [manuale utente](manuale-utente.md).
 
 Descrive la versione 1.1.0: circa 5.700 righe di Go, test compresi, e 22 test.
 
-È disponibile anche in PDF: [`manuale-tecnico.pdf`](manuale-tecnico.pdf).
+È disponibile anche in PDF: [`manuale-tecnico.pdf`](manuale-tecnico.pdf). La versione inglese è in
+[`../en/technical-manual.md`](../en/technical-manual.md).
 
 ## Indice
 
@@ -57,7 +58,7 @@ Il programma segue lo schema che la documentazione di Go consiglia per un comand
 | `internal/lang` | Lingua del sistema, traduzioni inglesi, numeri decimali |
 | `internal/fileutil` | Scrittura sicura dei file |
 | `Makefile`, `dipendenze.sh` | Compilazione, test, installazione, pacchetti di sistema per distribuzione, manuali |
-| `docs/` | Manuali, immagini e generatore dei PDF (`docs/pdf`, modulo separato) |
+| `docs/` | Manuali in italiano (`docs/it`) e in inglese (`docs/en`) con le loro immagini; generatore dei PDF (`docs/pdf`, modulo separato, fuori da git) |
 
 ![Livelli dei pacchetti](immagini/pacchetti.svg "Le dipendenze vanno in una sola direzione: ogni pacchetto usa solo quelli più in basso, e solo ui usa GTK.")
 
@@ -71,7 +72,7 @@ make build         # compila ./mononetscan
 make test          # go test ./...
 make install       # programma, .desktop e icona in ~/.local
 make uninstall
-make manuale       # rigenera i due manuali in PDF
+make manuali       # rigenera i quattro manuali in PDF
 go vet ./...
 go vet -tags demo ./internal/ui
 LANG=C LANGUAGE= go test ./...   # test con il sistema in inglese
@@ -296,23 +297,26 @@ le altre lingue usano l'inglese. `lang.Decimal` scrive i numeri con la virgola i
 | Un filtro | Una riga in `newFilters`: icona, nome, nome nel percorso, condizione |
 | Un tipo di dispositivo | Una costante `kind`, una regola in `deviceKind`, nome in `kindLabel`, icona in `deviceIcon` |
 | Una finestra di dialogo | `newDialog`, poi `appendDialogButtons` con `dialogButton` |
-| Un manuale | Correggere il Markdown, poi `make manuale` |
+| Un manuale | Correggere il Markdown in italiano e in inglese, poi `make manuali` |
 
-### I manuali in PDF
+### I manuali
+
+Sono in italiano (gli originali, in `docs/it/`) e in inglese (`docs/en/`), con gli stessi capitoli, e si
+aggiornano insieme; in inglese le scritte dell'interfaccia sono quelle della mappa `english`.
 
 ```bash
-make manuale                              # rigenera i due PDF
-make manuale VERSIONE=1.2.0               # un'altra versione in copertina
-make manuale DATA_MANUALE="dicembre 2026"
+make manuali                              # i quattro PDF
+make manuali DATA_MANUALI="dicembre 2026" # un'altra data (VERSIONE= un'altra versione)
 ```
 
-Il lavoro lo fa `docs/pdf`, il generatore di MonoISO, un modulo Go separato per non aggiungere goldmark alle
-dipendenze: aggiunge copertina e indice, trasforma un'immagine con un titolo in una figura con didascalia e fa
-stampare il PDF a Chromium. Le parti tra i commenti `solo-md` e `/solo-md` restano solo nel Markdown.
+Li genera `docs/pdf`, il generatore dei manuali di MonoISO: un modulo Go separato, fuori da git, che aggiunge
+copertina, indice e didascalie e fa stampare il PDF a Chromium; `-lingua en` traduce le scritte fisse. Le parti
+tra `solo-md` e `/solo-md` restano solo nel Markdown. Un PDF il cui testo non è cambiato si ripristina da git:
+Chromium ne cambia comunque i metadati.
 
-Le schermate si catturano in un display virtuale (`Xvfb`, `GDK_BACKEND=x11`, `GTK_THEME=Adwaita`) con il tema
-Catppuccin Latte e una rete inventata, creata da `internal/ui/demo.go` (`go build -tags demo`;
-`MONONETSCAN_DEMO_DIALOG=opzioni` o `nome` apre anche la finestra corrispondente).
+Le schermate si fanno in `Xvfb` (`GDK_SCALE=2`, poi ridotte a metà) con il tema Catppuccin Latte e la rete
+inventata di `internal/ui/demo.go` (`-tags demo`; `MONONETSCAN_DEMO_DIALOG=opzioni|nome`,
+`MONONETSCAN_DEMO_FILTER=novita|assenti`), che con `LANGUAGE=en` ha nomi inglesi (`demoText`).
 
 ## Limiti noti
 

@@ -1,9 +1,18 @@
 # MonoNetScan — Manuale utente
 
 <!-- solo-md -->
+MonoNetScan elenca i dispositivi collegati alla rete locale: router, computer, stampanti, televisori, NAS,
+telefoni. Per ognuno mostra indirizzo IP, nome, MAC e produttore della scheda di rete, porte aperte e servizi
+attivi. Serve a sapere chi c'è in rete, a riconoscere un dispositivo sconosciuto e a controllare quali servizi
+espone.
+
+Il programma usa `nmap` per la scansione e non richiede privilegi di amministratore. La grafica segue il tema
+Omarchy attivo, chiaro o scuro, e la lingua del sistema (italiano o inglese).
+
 Questo manuale descrive la versione 1.1.0.
 
-È disponibile anche in PDF: [`manuale-utente.pdf`](manuale-utente.pdf).
+È disponibile anche in PDF: [`manuale-utente.pdf`](manuale-utente.pdf). La versione inglese è in
+[`../en/user-manual.md`](../en/user-manual.md).
 
 ## Indice
 
@@ -19,17 +28,6 @@ Questo manuale descrive la versione 1.1.0.
 10. [Scorciatoie](#scorciatoie)
 11. [Problemi comuni](#problemi-comuni)
 <!-- /solo-md -->
-
-MonoNetScan elenca i dispositivi collegati alla rete locale: router, computer, stampanti, televisori, NAS,
-telefoni. Per ognuno mostra indirizzo IP, nome, MAC e produttore della scheda di rete, porte aperte e servizi
-attivi. Serve a sapere chi c'è in rete, a riconoscere un dispositivo sconosciuto e a controllare quali servizi
-espone.
-
-Il programma usa `nmap` per la scansione e non richiede privilegi di amministratore. La grafica segue il tema
-Omarchy attivo, chiaro o scuro, e la lingua del sistema (italiano o inglese).
-
-> **Attenzione.** Usa MonoNetScan solo su reti tue o che sei autorizzato ad analizzare. Scansionare le porte di reti altrui può
-> essere vietato.
 
 ## Installazione
 
@@ -63,6 +61,9 @@ In fondo, la barra di stato ricorda le scorciatoie e dice cosa sta succedendo.
 
 ## Fare una scansione
 
+> **Attenzione.** Usa MonoNetScan solo su reti tue o che sei autorizzato ad analizzare. Scansionare le porte
+> di reti altrui può essere vietato.
+
 Premi **Ctrl+R** o il pulsante ▷ nella barra. La subnet è rilevata in automatico dalla scheda di rete con la rotta
 predefinita (per esempio `192.168.1.0/24`).
 
@@ -74,22 +75,6 @@ Per interromperla premi **Esc** o di nuovo il pulsante, che durante la scansione
 
 Se la finestra non è in primo piano quando la scansione finisce, arriva una notifica del desktop; cliccandola la
 finestra torna davanti.
-
-### Dalla riga di comando
-
-```bash
-mononetscan                       # apre la finestra
-mononetscan --scan                # scansiona e stampa il riepilogo nel terminale
-mononetscan --scan 10.0.0.0/24    # lo stesso, per una subnet precisa
-mononetscan --scan --gui          # apre la finestra e vi avvia la scansione
-mononetscan --version             # stampa la versione
-```
-
-Con `--scan` da solo non si apre nessuna finestra: a fine scansione il terminale mostra, in un riquadro, una riga
-per dispositivo (indirizzo, nome, produttore, porte aperte, segno «nuovo» o «cambiato» colorato), il totale e gli
-assenti. Rediretto in un file è una tabella semplice, senza riquadri né colori. Funziona anche via
-SSH o in uno script; Ctrl+C interrompe. Il programma ha una sola finestra: rilanciarlo mentre è aperto la riporta in
-primo piano e, con `--scan --gui`, vi avvia la scansione.
 
 ### Opzioni di scansione
 
@@ -106,6 +91,22 @@ Il pulsante ⚙ apre le opzioni, al centro della finestra:
 | Rileva versione dei servizi | Chiede a ogni servizio nome e versione del programma. |
 
 Esc o «Chiudi» chiudono la finestra; le opzioni restano fino alla chiusura del programma.
+
+### Dalla riga di comando
+
+```bash
+mononetscan                       # apre la finestra
+mononetscan --scan                # scansiona e stampa il riepilogo nel terminale
+mononetscan --scan 10.0.0.0/24    # lo stesso, per una subnet precisa
+mononetscan --scan --gui          # apre la finestra e vi avvia la scansione
+mononetscan --version             # stampa la versione
+```
+
+Con `--scan` da solo non si apre nessuna finestra: a fine scansione il terminale mostra, in un riquadro, una riga
+per dispositivo (indirizzo, nome, produttore, porte aperte, segno «nuovo» o «cambiato» colorato), il totale e gli
+assenti. Rediretto in un file è una tabella semplice, senza riquadri né colori. Funziona anche via
+SSH o in uno script; Ctrl+C interrompe. Il programma ha una sola finestra: rilanciarlo mentre è aperto la riporta in
+primo piano e, con `--scan --gui`, vi avvia la scansione.
 
 ## I dispositivi
 

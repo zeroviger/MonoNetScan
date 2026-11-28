@@ -1,9 +1,8 @@
 # Binario compilato
 /mononetscan
 
-# Articolo per riviste e blog: resta fuori dal repository
+# Articoli, generatore dei PDF e indice di docs/: restano fuori da git
 /docs/articolo/
-
-# File intermedi dei generatori dei PDF
-/docs/.manuale.html
+/docs/pdf/
+/docs/README.md
 .articolo.html

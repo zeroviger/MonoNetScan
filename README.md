@@ -8,11 +8,11 @@ none), Lucide icons and the text size of [Strata](https://github.com/lgse/strata
 Omarchy, the window updates by itself, light themes included. The interface is in English or Italian, following the
 system language.
 
-![The MonoNetScan window](docs/immagini/principale.png)
+![The MonoNetScan window](docs/en/images/main.png)
 
-The [user manual](docs/manuale-utente.md) ([PDF](docs/manuale-utente.pdf)) and the
-[technical manual](docs/manuale-tecnico.md) ([PDF](docs/manuale-tecnico.pdf)), for whoever changes the code, are in
-Italian.
+The [user manual](docs/en/user-manual.md) ([PDF](docs/en/user-manual.pdf)) explains everything in detail; the
+[technical manual](docs/en/technical-manual.md) ([PDF](docs/en/technical-manual.pdf)) describes the code for whoever
+changes it. The Italian originals are in [`docs/it/`](docs/it/).
 
 ## Requirements
 
@@ -108,13 +108,14 @@ reports (`nome` and `modello` columns at the end of the CSV).
 - `internal/ui` — GTK 4 window; `theme.go` reads `~/.local/state/omarchy/current/theme/colors.toml` and reloads it
   on theme change, `style.css` uses only named colours, `icons.go` recolours the Lucide icons in `icons/` (ISC
   licence in `icons/LICENSE`). `demo.go`, built only with `-tags demo`, fills the window with a made-up network for
-  the manual's pictures.
+  the manuals' pictures (with `LANGUAGE=en`, English names).
 
-Code comments and the manual are in Italian. After changing the Markdown files in `docs/`, rebuild both PDFs
-with `make manuale`. The generator is MonoISO's, in `docs/pdf` (a separate Go module using goldmark): it converts the
-Markdown, adds the cover, the table of contents and captioned figures, and has Chromium print the PDF.
-The version on the cover comes from `const version` in `main.go`, to update at every release together
-with `CHANGELOG.md`; `DATA_MANUALE=` changes the date. `<!-- solo-md -->…<!-- /solo-md -->` blocks (the hand-written
+Code comments are in Italian. The manuals are in Italian (the originals, in `docs/it/`) and English (`docs/en/`)
+and are updated together. After changing the Markdown, rebuild the four PDFs with `make manuali`. The generator is
+MonoISO's, in `docs/pdf` (a separate Go module using goldmark, not in git): it converts the Markdown, adds the cover,
+the table of contents and captioned figures, and has Chromium print the PDF. The version on the cover comes from
+`const version` in `main.go`, to update at every release together with `CHANGELOG.md`; `DATA_MANUALI=` changes the
+date. `<!-- solo-md -->…<!-- /solo-md -->` blocks (the hand-written
 index) stay in the Markdown only.
 
 Only use it on networks you own or are authorised to analyse.

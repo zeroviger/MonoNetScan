@@ -21,6 +21,7 @@ import (
 	"github.com/diamondburned/gotk4/pkg/glib/v2"
 
 	"mononetscan/internal/history"
+	"mononetscan/internal/lang"
 	"mononetscan/internal/scanner"
 )
 
@@ -41,12 +42,12 @@ func init() {
 					port(5000, "http", "nginx"),
 					port(5001, "ssl/http", "nginx"),
 				}},
-			{IP: "192.168.1.21", Hostname: "UFFICIO-PC", MAC: "18:60:24:11:22:33", Vendor: "Hewlett Packard",
+			{IP: "192.168.1.21", Hostname: demoText("UFFICIO-PC", "OFFICE-PC"), MAC: "18:60:24:11:22:33", Vendor: "Hewlett Packard",
 				Ports: []scanner.Port{port(135, "msrpc", "Microsoft Windows RPC"), port(445, "microsoft-ds", ""), port(3389, "ms-wbt-server", "Microsoft Terminal Services")}},
-			{IP: "192.168.1.30", Hostname: "Stampante ufficio", MAC: "3C:2A:F4:44:55:66", Vendor: "Brother Industries",
+			{IP: "192.168.1.30", Hostname: demoText("Stampante ufficio", "Office printer"), MAC: "3C:2A:F4:44:55:66", Vendor: "Brother Industries",
 				Model: "Brother HL-L2350DW", UPnPType: "Printer",
 				Ports: []scanner.Port{port(80, "http", "Debut embedded httpd 1.20"), port(631, "ipp", ""), port(9100, "jetdirect", "")}},
-			{IP: "192.168.1.42", Hostname: "TV soggiorno", MAC: "F4:7B:09:77:88:99", Vendor: "Samsung Electronics",
+			{IP: "192.168.1.42", Hostname: demoText("TV soggiorno", "Living room TV"), MAC: "F4:7B:09:77:88:99", Vendor: "Samsung Electronics",
 				Model: "Samsung Electronics UE55AU7172", UPnPType: "MediaRenderer",
 				Ports: []scanner.Port{port(8001, "http", ""), port(9197, "upnp", "")}},
 			{IP: "192.168.1.57", MAC: "DA:A1:19:5E:0B:42", Vendor: tr("MAC locale (casuale o virtuale)")},
@@ -61,7 +62,7 @@ func init() {
 		w.history = nil
 		w.onFinished(nil)
 		// Un nome dato dall'utente, senza scriverlo nel file dei nomi.
-		w.hosts[1].Alias = "NAS di casa"
+		w.hosts[1].Alias = demoText("NAS di casa", "Home NAS")
 
 		// Storico inventato: la TV è nuova, il NAS ha aperto una porta e
 		// chiuso un'altra, un portatile non c'è.
@@ -73,7 +74,7 @@ func init() {
 		}
 		w.addAbsentRows(history.Diff{Absent: []history.Absent{{
 			Device: history.Device{IP: "192.168.1.64", MAC: "3C:22:FB:9A:10:7E", Vendor: "Apple",
-				Hostname: "portatile.lan", Ports: []scanner.Port{port(22, "ssh", "OpenSSH 9.7")}},
+				Hostname: demoText("portatile.lan", "laptop.lan"), Ports: []scanner.Port{port(22, "ssh", "OpenSSH 9.7")}},
 			LastSeen: time.Date(2026, 11, 24, 21, 15, 0, 0, time.Local),
 		}}})
 		w.hostList.SelectRow(w.rows[1].row)
@@ -96,6 +97,16 @@ func init() {
 			glib.IdleAdd(func() { w.renameHost(hosts[1].IP) })
 		}
 	}
+}
+
+// demoText sceglie il nome di esempio nella lingua dell'interfaccia, così
+// anche le immagini dei manuali inglesi hanno dati con nomi inglesi. Non
+// passa da tr: sono dati, non scritte del programma.
+func demoText(italian, english string) string {
+	if lang.Italian() {
+		return italian
+	}
+	return english
 }
 
 // port abbrevia una porta TCP aperta.

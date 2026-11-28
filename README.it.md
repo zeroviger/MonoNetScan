@@ -8,10 +8,11 @@ c'è), icone Lucide e dimensione del testo di [Strata](https://github.com/lgse/s
 la finestra si aggiorna da sola, anche con i temi chiari. L'interfaccia è in italiano o in inglese, secondo la
 lingua del sistema.
 
-![La finestra di MonoNetScan](docs/immagini/principale.png)
+![La finestra di MonoNetScan](docs/it/immagini/principale.png)
 
-Il [manuale utente](docs/manuale-utente.md) ([PDF](docs/manuale-utente.pdf)) spiega tutto nel dettaglio; il
-[manuale tecnico](docs/manuale-tecnico.md) ([PDF](docs/manuale-tecnico.pdf)) descrive il codice per chi lo modifica.
+Il [manuale utente](docs/it/manuale-utente.md) ([PDF](docs/it/manuale-utente.pdf)) spiega tutto nel dettaglio; il
+[manuale tecnico](docs/it/manuale-tecnico.md) ([PDF](docs/it/manuale-tecnico.pdf)) descrive il codice per chi lo
+modifica. La versione inglese dei manuali è in [`docs/en/`](docs/en/).
 
 ## Requisiti
 
@@ -109,12 +110,13 @@ report esportati (colonne `nome` e `modello` in fondo al CSV).
 - `internal/ui` — finestra GTK 4; `theme.go` legge `~/.local/state/omarchy/current/theme/colors.toml` e lo ricarica
   al cambio di tema, `style.css` usa solo colori con nome, `icons.go` ricolora le icone Lucide di `icons/`
   (licenza ISC in `icons/LICENSE`). `demo.go`, compilato solo con `-tags demo`, riempie la finestra con una rete
-  inventata per le immagini del manuale.
+  inventata per le immagini dei manuali (con `LANGUAGE=en`, nomi inglesi).
 
-I due manuali si rigenerano con `make manuale` dopo ogni modifica ai file Markdown in `docs/`. Il generatore è quello di
-MonoISO, in `docs/pdf` (un modulo Go a parte, con goldmark): converte il Markdown, aggiunge copertina, indice e
+I manuali sono in italiano (gli originali, in `docs/it/`) e in inglese (`docs/en/`) e si aggiornano insieme. I quattro
+PDF si rigenerano con `make manuali` dopo ogni modifica ai file Markdown. Il generatore è quello di MonoISO, in
+`docs/pdf` (un modulo Go a parte, con goldmark, fuori da git): converte il Markdown, aggiunge copertina, indice e
 figure con didascalia e fa stampare il PDF a Chromium. La versione in copertina viene da `const version` in
-`main.go`, da aggiornare a ogni rilascio insieme al `CHANGELOG.md`; `DATA_MANUALE=` cambia la data. I blocchi `<!-- solo-md -->…<!-- /solo-md -->` (l'indice scritto a mano) restano solo nel Markdown.
+`main.go`, da aggiornare a ogni rilascio insieme al `CHANGELOG.md`; `DATA_MANUALI=` cambia la data. I blocchi `<!-- solo-md -->…<!-- /solo-md -->` (l'indice scritto a mano) restano solo nel Markdown.
 
 Usare solo su reti di cui si è proprietari o autorizzati ad analizzare.
 

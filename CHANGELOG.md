@@ -7,6 +7,22 @@ Il formato segue [Keep a Changelog](https://keepachangelog.com/it-IT/1.1.0/) e i
 
 ## [Non rilasciato]
 
+### Aggiunto
+
+- Traduzione inglese del manuale utente e del manuale tecnico, in Markdown e in PDF, in `docs/en/`, con schermate
+  dell'interfaccia in inglese e schemi tradotti; il README inglese rimanda a questa versione.
+
+### Modificato
+
+- I manuali italiani sono passati in `docs/it/`, con le loro immagini in `docs/it/immagini/`.
+- `make manuale` è diventato `make manuali` e genera i quattro PDF; la data in copertina si cambia con
+  `DATA_MANUALI` (prima `DATA_MANUALE`).
+
+### Rimosso
+
+- Il generatore dei PDF dei manuali (`docs/pdf`) non è più nel repository: i PDF restano, ma `make manuali`
+  funziona solo dove il generatore è presente.
+
 ## [1.1.0] - 2026-11-27
 
 ### Aggiunto
