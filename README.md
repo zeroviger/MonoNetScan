@@ -21,12 +21,15 @@ changes it. The Italian originals are in [`docs/it/`](docs/it/).
   optionally avahi for `.local` names
 
 ```bash
-make deps    # system packages: Arch/Omarchy, Debian/Ubuntu/Mint, Fedora, openSUSE (dipendenze.sh)
-make build   # the first gotk4 build takes about 5 minutes
-make install # binary, app launcher entry and icon in ~/.local (PREFIX=... to change it)
+./compila.sh --dipendenze   # system packages: Arch/Omarchy, Debian/Ubuntu/Mint, Fedora, openSUSE
+./compila.sh                # builds; the first gotk4 build takes about 5 minutes
+./compila.sh --installa     # binary, app launcher entry and icon in ~/.local (PREFISSO=... to change it)
+./compila.sh --test         # go vet and tests, then builds
+./compila.sh --manuali      # regenerates the PDF manuals
 ```
 
-`make uninstall` removes what `make install` copied.
+`./compila.sh --disinstalla` removes what `--installa` copied; options can be combined and `--aiuto` lists them.
+If you prefer `make`, the `Makefile` does the same (`make`, `make install`, `make manuali`…).
 
 ## Usage
 
@@ -111,7 +114,7 @@ reports (`nome` and `modello` columns at the end of the CSV).
   the manuals' pictures (with `LANGUAGE=en`, English names).
 
 Code comments are in Italian. The manuals are in Italian (the originals, in `docs/it/`) and English (`docs/en/`)
-and are updated together. After changing the Markdown, rebuild the four PDFs with `make manuali`. The generator is
+and are updated together. After changing the Markdown, rebuild the four PDFs with `./compila.sh --manuali`. The generator is
 MonoISO's, in `docs/pdf` (a separate Go module using goldmark, not in git): it converts the Markdown, adds the cover,
 the table of contents and captioned figures, and has Chromium print the PDF. The version on the cover comes from
 `const version` in `main.go`, to update at every release together with `CHANGELOG.md`; `DATA_MANUALI=` changes the

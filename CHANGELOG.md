@@ -9,6 +9,10 @@ Il formato segue [Keep a Changelog](https://keepachangelog.com/it-IT/1.1.0/) e i
 
 ### Aggiunto
 
+- `compila.sh`, lo script di compilazione come in MonoISO: `--dipendenze` installa i pacchetti di sistema,
+  `--test` esegue vet e test, `--installa` e `--disinstalla` (con `PREFISSO`), `--manuali` rigenera i quattro PDF;
+  le opzioni si combinano e `--aiuto` le elenca. Dopo l'installazione avvisa se mancano nmap o avahi. Il `Makefile`
+  resta e chiama `compila.sh`.
 - Traduzione inglese del manuale utente e del manuale tecnico, in Markdown e in PDF, in `docs/en/`, con schermate
   dell'interfaccia in inglese e schemi tradotti; il README inglese rimanda a questa versione.
 

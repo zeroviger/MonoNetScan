@@ -57,7 +57,7 @@ Il programma segue lo schema che la documentazione di Go consiglia per un comand
 | `internal/aliases` | Nomi dati dall'utente ai dispositivi, per MAC |
 | `internal/lang` | Lingua del sistema, traduzioni inglesi, numeri decimali |
 | `internal/fileutil` | Scrittura sicura dei file |
-| `Makefile`, `dipendenze.sh` | Compilazione, test, installazione, pacchetti di sistema per distribuzione, manuali |
+| `compila.sh`, `dipendenze.sh` | Compilazione, test, installazione, manuali; pacchetti di sistema per distribuzione. Il `Makefile` rimanda a `compila.sh` |
 | `docs/` | Manuali in italiano (`docs/it`) e in inglese (`docs/en`) con le loro immagini; generatore dei PDF (`docs/pdf`, modulo separato, fuori da git) |
 
 ![Livelli dei pacchetti](immagini/pacchetti.svg "Le dipendenze vanno in una sola direzione: ogni pacchetto usa solo quelli più in basso, e solo ui usa GTK.")
@@ -67,16 +67,16 @@ Il programma segue lo schema che la documentazione di Go consiglia per un comand
 ### Comandi
 
 ```bash
-make deps          # pacchetti di sistema
-make build         # compila ./mononetscan
-make test          # go test ./...
-make install       # programma, .desktop e icona in ~/.local
-make uninstall
-make manuali       # rigenera i quattro manuali in PDF
-go vet ./...
-go vet -tags demo ./internal/ui
+./compila.sh                 # compila ./mononetscan
+./compila.sh --dipendenze    # prima installa i pacchetti di sistema
+./compila.sh --test          # go vet (anche della demo) e go test, poi compila
+./compila.sh --installa      # programma, .desktop e icona in ~/.local (PREFISSO=…)
+./compila.sh --disinstalla
+./compila.sh --manuali       # solo i quattro manuali in PDF
 LANG=C LANGUAGE= go test ./...   # test con il sistema in inglese
 ```
+
+Le opzioni si combinano (`--dipendenze --test --installa`); il `Makefile` chiama `compila.sh`.
 
 `dipendenze.sh` riconosce la distribuzione da `/etc/os-release` (`ID` e `ID_LIKE`) e installa nmap, GTK 4 con i
 file di sviluppo, gobject-introspection, avahi, pkg-config e gcc con `pacman`, `apt`, `dnf` o `zypper`. Servono
@@ -297,7 +297,7 @@ le altre lingue usano l'inglese. `lang.Decimal` scrive i numeri con la virgola i
 | Un filtro | Una riga in `newFilters`: icona, nome, nome nel percorso, condizione |
 | Un tipo di dispositivo | Una costante `kind`, una regola in `deviceKind`, nome in `kindLabel`, icona in `deviceIcon` |
 | Una finestra di dialogo | `newDialog`, poi `appendDialogButtons` con `dialogButton` |
-| Un manuale | Correggere il Markdown in italiano e in inglese, poi `make manuali` |
+| Un manuale | Correggere il Markdown in italiano e in inglese, poi `./compila.sh --manuali` |
 
 ### I manuali
 
@@ -305,8 +305,8 @@ Sono in italiano (gli originali, in `docs/it/`) e in inglese (`docs/en/`), con g
 aggiornano insieme; in inglese le scritte dell'interfaccia sono quelle della mappa `english`.
 
 ```bash
-make manuali                              # i quattro PDF
-make manuali DATA_MANUALI="dicembre 2026" # un'altra data (VERSIONE= un'altra versione)
+./compila.sh --manuali                              # i quattro PDF
+DATA_MANUALI="dicembre 2026" ./compila.sh --manuali # un'altra data (VERSIONE= un'altra versione)
 ```
 
 Li genera `docs/pdf`, il generatore dei manuali di MonoISO: un modulo Go separato, fuori da git, che aggiunge

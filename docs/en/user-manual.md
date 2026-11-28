@@ -33,15 +33,15 @@ It is also available as a PDF: [`user-manual.pdf`](user-manual.pdf). The Italian
 You need Go 1.25 or later and a few system packages. From the project folder:
 
 ```bash
-make deps      # nmap, GTK 4, gobject-introspection, avahi, pkg-config, gcc
-make install   # builds and installs in ~/.local
+./compila.sh --dipendenze --installa   # packages, build, installation
 ```
 
-`make deps` recognises the distribution and uses its package manager: `pacman` on Arch and Omarchy, `apt` on
+`--dipendenze` installs nmap, GTK 4, gobject-introspection, avahi, pkg-config and gcc: it recognises the distribution and uses its package manager: `pacman` on Arch and Omarchy, `apt` on
 Debian, Ubuntu and Mint, `dnf` on Fedora, `zypper` on openSUSE. The first build takes a few minutes; later ones a
 few seconds.
 
-After `make install` MonoNetScan appears in the application menu. `make uninstall` removes it. Without installing
+After installation MonoNetScan appears in the application menu. `./compila.sh --disinstalla` removes it;
+`./compila.sh --aiuto` lists the other options. Without installing
 it, you can start it from the project folder with `./mononetscan`.
 
 ## The window

@@ -21,12 +21,15 @@ modifica. La versione inglese dei manuali è in [`docs/en/`](docs/en/).
   opzionale avahi per i nomi `.local`
 
 ```bash
-make deps    # dipendenze di sistema: Arch/Omarchy, Debian/Ubuntu/Mint, Fedora, openSUSE (dipendenze.sh)
-make build   # la prima compilazione di gotk4 richiede ~5 minuti
-make install # binario, voce nel menu delle app e icona in ~/.local (PREFIX=... per cambiare)
+./compila.sh --dipendenze   # pacchetti di sistema: Arch/Omarchy, Debian/Ubuntu/Mint, Fedora, openSUSE
+./compila.sh                # compila; la prima compilazione di gotk4 richiede ~5 minuti
+./compila.sh --installa     # binario, voce nel menu delle app e icona in ~/.local (PREFISSO=... per cambiare)
+./compila.sh --test         # go vet e test, poi compila
+./compila.sh --manuali      # rigenera i manuali in PDF
 ```
 
-`make uninstall` toglie quello che `make install` ha copiato.
+`./compila.sh --disinstalla` toglie quello che `--installa` ha copiato; le opzioni si combinano e `--aiuto` le
+elenca. Chi preferisce `make` trova le stesse cose nel `Makefile` (`make`, `make install`, `make manuali`…).
 
 ## Uso
 
@@ -113,7 +116,7 @@ report esportati (colonne `nome` e `modello` in fondo al CSV).
   inventata per le immagini dei manuali (con `LANGUAGE=en`, nomi inglesi).
 
 I manuali sono in italiano (gli originali, in `docs/it/`) e in inglese (`docs/en/`) e si aggiornano insieme. I quattro
-PDF si rigenerano con `make manuali` dopo ogni modifica ai file Markdown. Il generatore è quello di MonoISO, in
+PDF si rigenerano con `./compila.sh --manuali` dopo ogni modifica ai file Markdown. Il generatore è quello di MonoISO, in
 `docs/pdf` (un modulo Go a parte, con goldmark, fuori da git): converte il Markdown, aggiunge copertina, indice e
 figure con didascalia e fa stampare il PDF a Chromium. La versione in copertina viene da `const version` in
 `main.go`, da aggiornare a ogni rilascio insieme al `CHANGELOG.md`; `DATA_MANUALI=` cambia la data. I blocchi `<!-- solo-md -->…<!-- /solo-md -->` (l'indice scritto a mano) restano solo nel Markdown.

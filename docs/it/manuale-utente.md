@@ -34,15 +34,15 @@ Questo manuale descrive la versione 1.1.0.
 Servono Go 1.25 o successivo e alcuni pacchetti di sistema. Dalla cartella del progetto:
 
 ```bash
-make deps      # nmap, GTK 4, gobject-introspection, avahi, pkg-config, gcc
-make install   # compila e installa in ~/.local
+./compila.sh --dipendenze --installa   # pacchetti, compilazione, installazione
 ```
 
-`make deps` riconosce la distribuzione e usa il suo gestore di pacchetti: `pacman` su Arch e Omarchy, `apt` su
+`--dipendenze` installa nmap, GTK 4, gobject-introspection, avahi, pkg-config e gcc: riconosce la distribuzione e usa il suo gestore di pacchetti: `pacman` su Arch e Omarchy, `apt` su
 Debian, Ubuntu e Mint, `dnf` su Fedora, `zypper` su openSUSE. La prima compilazione dura alcuni minuti; le
 successive pochi secondi.
 
-Dopo `make install` MonoNetScan compare nel menu delle applicazioni. `make uninstall` lo toglie. Senza installarlo,
+Dopo l'installazione MonoNetScan compare nel menu delle applicazioni. `./compila.sh --disinstalla` lo toglie;
+`./compila.sh --aiuto` elenca le altre opzioni. Senza installarlo,
 si avvia dalla cartella del progetto con `./mononetscan`.
 
 ## La finestra

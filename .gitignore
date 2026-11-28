@@ -1,8 +1,9 @@
 # Binario compilato
 /mononetscan
 
-# Articoli, generatore dei PDF e indice di docs/: restano fuori da git
+# Articoli, generatore dei PDF, indice di docs/ e file locali: restano fuori da git
 /docs/articolo/
 /docs/pdf/
 /docs/README.md
+/resume.sh
 .articolo.html
